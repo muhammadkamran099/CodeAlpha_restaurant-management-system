@@ -1,0 +1,39 @@
+{% extends 'restaurant/base.html' %}
+
+{% block content %}
+
+<div class="container section">
+
+<h1 class="mb-5 text-center">Our Menu</h1>
+
+<div class="row">
+
+{% for item in items %}
+
+<div class="col-md-4">
+
+<div class="card mb-4">
+
+<img src="{{ item.image.url }}" class="card-img-top" height="250">
+
+<div class="card-body">
+
+<h3>{{ item.name }}</h3>
+
+<p>{{ item.description }}</p>
+
+<h5>${{ item.price }}</h5>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

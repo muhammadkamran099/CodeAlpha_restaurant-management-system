@@ -1,0 +1,35 @@
+{% extends 'restaurant/base.html' %}
+
+{% block content %}
+
+<div class="container section">
+
+<h1>Reserve Table</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="customer_name" placeholder="Your Name" class="form-control mb-3">
+
+<select name="table" class="form-control mb-3">
+
+{% for table in tables %}
+<option value="{{ table.id }}">
+Table {{ table.table_number }} - {{ table.seats }} Seats
+</option>
+{% endfor %}
+
+</select>
+
+<input type="datetime-local" name="reservation_time" class="form-control mb-3">
+
+<button class="btn btn-gold">
+Reserve
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
